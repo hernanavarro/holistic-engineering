@@ -11,6 +11,7 @@ All notable changes to this project are documented here. Format: version + date,
 - Alquimia: new price — $550.000 ARS / 500 USD, or two payments of 275 USD (the two-payment option in pesos was removed).
 - Yoga: new "Pack mensual" block under Horarios — Pack x 4 clases $52.000, Pack x 8 clases $62.000 (`packs` in `yoga`).
 - Membresía: the three plans (Semilla, Raíz, Floración) are replaced by a single full-width Metanoia card (info on the left, price and subscribe button on the right; stacked on mobile) — summary of the Klouser page, $40.000 ARS / mes, and a "Suscribirme" button to https://klouser.app/group/metanoia-2 (`metanoia` in `src/data/content.ts`). The FAQ answer, page metadata and WhatsApp message now talk about Metanoia.
+- Testimonios: the testimonial labeled "Membresía Raíz · 6 meses" now reads "Membresía · 6 meses", since the Raíz plan no longer exists.
 - Membresías: the "Consultar" button on each plan (it pointed to `#`) now opens WhatsApp with a message naming that plan (Semilla, Raíz or Floración).
 - The navbar "Contacto" and the closing "Contactame" now open WhatsApp with a message about the page the visitor is on (Sesiones, Yoga, Formaciones, Membresías, Alquimia); the home keeps the general message. Messages live in `whatsappMensajesPorSeccion` in `src/data/content.ts`.
 

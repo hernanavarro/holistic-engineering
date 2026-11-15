@@ -338,7 +338,7 @@ export const testimonios = [
   },
   {
     nombre: "Lucía M.",
-    cargo: "Membresía Raíz · 6 meses",
+    cargo: "Membresía · 6 meses",
     texto:
       "Lo que más valoro es la continuidad. Las clases semanales y el acompañamiento entre sesiones me ayudaron a sostener el proceso en lo cotidiano, no solo en los momentos de crisis.",
   },
