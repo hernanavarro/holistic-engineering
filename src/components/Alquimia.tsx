@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { alquimiaPagina as a, whatsapp } from "@/src/data/content";
+import { alquimiaPagina as a, whatsappLink } from "@/src/data/content";
 
-const whatsappAlquimia = `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(a.whatsappMensaje)}`;
+const whatsappAlquimia = whatsappLink(a.whatsappMensaje);
 
 const cormorant = { fontFamily: "var(--font-cormorant), serif" };
 

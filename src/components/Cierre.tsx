@@ -1,7 +1,12 @@
-import { cierre, whatsappUrl } from "@/src/data/content";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { cierre, whatsappUrlPara } from "@/src/data/content";
 
 // Llamado a la acción al final de cada página de sección.
 export default function Cierre() {
+  const whatsappUrl = whatsappUrlPara(usePathname());
+
   return (
     <section
       className="px-16 py-16 text-center max-lg:px-10 max-md:px-6 max-md:py-14"

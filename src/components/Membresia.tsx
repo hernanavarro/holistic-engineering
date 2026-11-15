@@ -1,5 +1,7 @@
-import Link from "next/link";
-import { membresiaHeader, membresias } from "@/src/data/content";
+import { membresiaHeader, membresias, whatsappLink } from "@/src/data/content";
+
+const whatsappPlan = (nombre: string) =>
+  whatsappLink(`Hola Jimena! Me gustaría consultar sobre la membresía ${nombre} 🌿`);
 
 export default function Membresia() {
   return (
@@ -73,8 +75,10 @@ export default function Membresia() {
                 ))}
               </ul>
 
-              <Link
-                href="#"
+              <a
+                href={whatsappPlan(m.nombre)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`text-center py-3 px-6 rounded-full font-titulo font-normal
                             text-[0.78rem] tracking-[0.1em] uppercase no-underline
                             transition-all duration-300 border
@@ -85,7 +89,7 @@ export default function Membresia() {
                             }`}
               >
                 Consultar
-              </Link>
+              </a>
             </div>
           ))}
         </div>

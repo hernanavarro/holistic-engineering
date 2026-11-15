@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LogoIcon from "./LogoIcon";
-import { navLinks, whatsappUrl } from "@/src/data/content";
+import { navLinks, whatsappUrlPara } from "@/src/data/content";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const whatsappUrl = whatsappUrlPara(pathname);
 
   // Cierra el menú mobile al cambiar de página
   useEffect(() => setOpen(false), [pathname]);

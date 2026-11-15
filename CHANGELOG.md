@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format: version + date,
 
 ## [Unreleased]
 
+### Changed
+- Membresías: the "Consultar" button on each plan (it pointed to `#`) now opens WhatsApp with a message naming that plan (Semilla, Raíz or Floración).
+- The navbar "Contacto" and the closing "Contactame" now open WhatsApp with a message about the page the visitor is on (Sesiones, Yoga, Formaciones, Membresías, Alquimia); the home keeps the general message. Messages live in `whatsappMensajesPorSeccion` in `src/data/content.ts`.
+
 ## [0.1.1] - 2026-11-09
 
 ### Added

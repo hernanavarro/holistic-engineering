@@ -436,7 +436,27 @@ export const whatsapp = {
   mensaje: "Hola Jimena! Me gustaría saber más sobre tus servicios 🌿",
 };
 
-export const whatsappUrl = `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(whatsapp.mensaje)}`;
+export const whatsappLink = (mensaje: string) =>
+  `https://wa.me/${whatsapp.numero}?text=${encodeURIComponent(mensaje)}`;
+
+export const whatsappUrl = whatsappLink(whatsapp.mensaje);
+
+// Mensaje de contacto según la página donde está la persona.
+// Si la ruta no figura acá, se usa el mensaje general.
+const whatsappMensajesPorSeccion: Record<string, string> = {
+  "/sesiones": "Hola Jimena! Me gustaría consultar sobre las sesiones individuales 🌿",
+  "/yoga": "Hola Jimena! Me gustaría consultar sobre las clases de yoga 🌿",
+  "/formaciones": "Hola Jimena! Me gustaría consultar sobre las formaciones de Reiki y Registros Akáshicos 🌿",
+  "/membresias": "Hola Jimena! Me gustaría consultar sobre las membresías 🌿",
+  "/alquimia": alquimiaPagina.whatsappMensaje,
+};
+
+export const whatsappUrlPara = (pathname: string) => {
+  const seccion = Object.keys(whatsappMensajesPorSeccion).find((ruta) =>
+    pathname.startsWith(ruta)
+  );
+  return seccion ? whatsappLink(whatsappMensajesPorSeccion[seccion]) : whatsappUrl;
+};
 
 // ─── REDES ───────────────────────────────────────────────────────────────────
 // Íconos del footer, a la derecha (WhatsApp se agrega siempre).
