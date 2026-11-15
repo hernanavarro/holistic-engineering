@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Format: version + date,
 ## [Unreleased]
 
 ### Changed
+- Formaciones: rebuilt around four trainings — Tarot Evolutivo, Registros Akáshicos (Nivel I; Nivel II y III), Reiki Usui (Nivel I, II, III and Maestría, "Próximamente") and Reiki Kundalini (one training covering Nivel 1, 2, 3 and Maestría). The header gets buttons that jump to each one; each training is a band with its general info (modalidad, incluye) on the left and its levels as a numbered path on the right. Each level shows what you learn, cursada (number of encounters only), requisito and valor (all "Valor: próximamente 2027" for now, with a "Consultar valor" button, until the 2027 prices are set), a "Programa completo" link to its Canva page and a "Consultar" button that opens WhatsApp naming that level. Content from Jimena's Canva pages, in `formaciones` in `src/data/content.ts`.
 - Home, La propuesta: Sesiones card now also lists Limpiezas Energéticas and Coaching Holístico; Formaciones eyebrow adds Tarot Evolutivo; the Membresías card is now "Membresía" with the eyebrow "Metanoia" (the navbar label follows).
 - Sesiones: Tarot Evolutivo and Limpiezas Energéticas show a "Consultar valor" button instead of a price; it opens WhatsApp asking for that session's price (`precio: null` in `sesiones`).
 - Sesiones: real prices — Reiki, Registros Akáshicos, Constelaciones and Biodescodificación $80.000, Coaching Holístico $55.000 — each shown with "· 1 hora" next to the price (`duracion` in `sesiones`).

@@ -276,16 +276,211 @@ export const formacionesHeader = {
     "Programas de formación para quienes sienten el llamado a acompañar a otras personas desde estas herramientas.",
 };
 
-export const formaciones = [
+// Tipos de las formaciones: cada formación tiene uno o más niveles.
+// Un dato vacío o ausente no se muestra.
+// valor: null muestra "Valor: próximamente 2027" y el botón "Consultar valor".
+// Cuando estén los valores, se cargan acá (ej. valor: "$150.000").
+export type NivelFormacion = {
+  numero: string; // lo que va en el círculo del camino: "1", "2", "✦"…
+  titulo: string;
+  desc: string;
+  temas?: string[];
+  cursada?: string;
+  requisito?: string;
+  valor?: string | null;
+  proximamente?: boolean;
+  link?: string; // página con el programa completo
+};
+
+export type Formacion = {
+  id: string; // ancla: /formaciones#<id>
+  nombre: string;
+  eyebrow: string;
+  bajada: string;
+  modalidad: string;
+  incluye: string[];
+  niveles: NivelFormacion[];
+};
+
+export const formaciones: Formacion[] = [
   {
-    nombre: "Formación · Nivel I y II",
-    titulo: "Reiki Usui",
-    desc: "Iniciación y práctica en el sistema Usui de Reiki. Aprendés a trabajar con la energía para el bienestar propio y de otros.",
+    id: "tarot-evolutivo",
+    nombre: "Tarot Evolutivo",
+    eyebrow: "Formación · 4 meses",
+    bajada:
+      "Una herramienta sagrada para tu propia evolución. Aprendés a leer las cartas de manera evolutiva y a usarlas para vos y con otras personas, con amor, respeto y responsabilidad.",
+    modalidad: "Presencial en Córdoba Capital y online en vivo",
+    incluye: [
+      "Material teórico–práctico en PDF",
+      "Clases grabadas de por vida",
+      "Certificado digital de Tarot Evolutivo",
+    ],
+    niveles: [
+      {
+        numero: "✦",
+        titulo: "Formación completa",
+        desc: "Cuatro meses para aprender a leer el mazo Rider: la energía de cada arcano al derecho y al revés, la numerología, la interpretación del tiempo y distintas tiradas, con tips para leerle a otras personas.",
+        temas: [
+          "Historia del tarot y distintos mazos",
+          "Arcanos mayores y menores",
+          "Numerología y el tiempo",
+          "Tiradas evolutivas para vos y para otros",
+          "Rituales de conexión y limpieza de mazos",
+        ],
+        cursada: "16 encuentros",
+        requisito: "No necesitás experiencia previa",
+        valor: null,
+        link: "https://ingenieriaholistica.my.canva.site/formacion-tarot-evolutivo",
+      },
+    ],
   },
   {
-    nombre: "Formación intensiva",
-    titulo: "Registros Akáshicos",
-    desc: "Técnica para acceder e interpretar los Registros — para uso personal y como herramienta de acompañamiento.",
+    id: "registros-akashicos",
+    nombre: "Registros Akáshicos",
+    eyebrow: "Formación · Nivel I a III",
+    bajada:
+      "Aprendés a abrir el Libro del Alma: primero tus propios Registros, después los de otras personas y, por último, los Registros Universales.",
+    modalidad: "Presencial en Córdoba Capital y online en vivo",
+    incluye: [
+      "Material teórico–práctico en PDF",
+      "Meditaciones guiadas",
+      "Certificado digital de cada nivel",
+    ],
+    niveles: [
+      {
+        numero: "1",
+        titulo: "Nivel I",
+        desc: "Abrís tus propios Registros para conocer a tus guías, maestros y ángel de la guarda, y empezás a trabajar los patrones y creencias que te limitan.",
+        temas: [
+          "Introducción al Akasha y los Registros",
+          "Canalización, claris y meditación",
+          "Chakras y sanación akáshica",
+          "Arcángeles, ángeles, guías y guardianes",
+        ],
+        cursada: "4 encuentros",
+        requisito: "No necesitás experiencia previa",
+        valor: null,
+        link: "https://ingenieriaholistica.my.canva.site/primernivelregistrosakashicos",
+      },
+      {
+        numero: "2·3",
+        titulo: "Nivel II y III",
+        desc: "Con el Nivel II aprendés a abrir los Registros de otras personas y transmitir su información; con el Nivel III, los Registros Universales: de una casa, un negocio, un país.",
+        temas: [
+          "Cómo acompañar una consulta",
+          "Técnicas para abrir los Registros de otros",
+          "Puntos de gracia y proceso de sanación",
+          "Registros universales y sintonización",
+        ],
+        cursada: "4 encuentros",
+        requisito: "Tener el Nivel I",
+        valor: null,
+        link: "https://ingenieriaholistica.my.canva.site/profundizacion-ra",
+      },
+    ],
+  },
+  {
+    id: "reiki-usui",
+    nombre: "Reiki Usui",
+    eyebrow: "Formación · Nivel I a Maestría",
+    bajada:
+      "Técnica japonesa para canalizar la energía Universal a través de la imposición de manos. Un camino por niveles: primero para vos, después para otras personas, hasta la Maestría.",
+    modalidad: "Presencial en Córdoba Capital y online en vivo",
+    incluye: [
+      "Material teórico–práctico en PDF",
+      "Meditaciones guiadas",
+      "Clases grabadas",
+      "Certificado digital de cada nivel",
+    ],
+    niveles: [
+      {
+        numero: "1",
+        titulo: "Nivel I",
+        desc: "Aprendés a canalizar la energía Universal y a usarla con vos: para equilibrar cuerpo, mente y energía, y aliviar el estrés, la ansiedad y el dolor.",
+        temas: [
+          "Qué es Reiki, su historia y principios",
+          "Energía, aura y chakras",
+          "Autotratamiento y primer símbolo",
+          "Limpiezas personales y de espacios",
+          "Reiki para personas, animales y plantas",
+        ],
+        cursada: "4 encuentros",
+        requisito: "No necesitás experiencia previa",
+        valor: null,
+        link: "https://ingenieriaholistica.my.canva.site/primerniveldereiki",
+      },
+      {
+        numero: "2",
+        titulo: "Nivel II",
+        desc: "Aprendés a hacerle Reiki a otras personas: nuevas técnicas de sanación, consultas 1:1, tratamientos de protección y a distancia.",
+        temas: [
+          "Teoría de los 5 elementos",
+          "Técnicas de protección y limpieza",
+          "Símbolos cósmicos y sintonización",
+          "Curación a distancia",
+          "Técnica del cuaderno y de la caja",
+        ],
+        cursada: "4 encuentros",
+        requisito: "Tener Reiki Nivel I",
+        valor: null,
+        link: "https://ingenieriaholistica.my.canva.site/segundoniveldereiki",
+      },
+      {
+        numero: "3",
+        titulo: "Nivel III",
+        desc: "El paso previo a la Maestría: potenciás la energía con el símbolo maestro y sumás el uso de cristales y nuevas técnicas energéticas.",
+        temas: [
+          "Símbolos maestros y sintonización",
+          "Antahkarana, parrillas de Reiki y cruz cósmica",
+          "Regresión e interpretación de sueños",
+          "Cirugía y proyección astral",
+          "Giro de chakras y gran llave",
+        ],
+        cursada: "8 encuentros",
+        requisito: "Tener Reiki Nivel II",
+        valor: null,
+        link: "https://ingenieriaholistica.my.canva.site/tercerniveldereiki",
+      },
+      {
+        numero: "✦",
+        titulo: "Maestría",
+        desc: "El último paso del camino de Reiki Usui.",
+        proximamente: true,
+      },
+    ],
+  },
+  {
+    id: "reiki-kundalini",
+    nombre: "Reiki Kundalini",
+    eyebrow: "Formación · Nivel 1 a Maestría",
+    bajada:
+      "Una técnica energética para conectar con el fuego de la Kundalini, en la base de tu columna: limpiar y desbloquear tus chakras y reconectar con la fuente divina y tu poder personal.",
+    modalidad: "Presencial en Córdoba Capital y online en vivo",
+    incluye: [
+      "Material teórico–práctico en PDF",
+      "Meditaciones guiadas",
+      "Clases grabadas",
+      "Certificado digital de Reiki Kundalini",
+    ],
+    niveles: [
+      {
+        numero: "✦",
+        titulo: "Nivel 1, 2, 3 y Maestría",
+        desc: "En una sola formación recorrés todos los niveles: limpiás tus chakras y cuerpos energéticos para despertar la energía Kundalini y elevarla desde la base de la columna hasta la coronilla.",
+        temas: [
+          "Qué es Reiki y Kundalini. Beneficios",
+          "Nivel 1: autotratamiento y sanaciones",
+          "Nivel 2: curación",
+          "Nivel 3: Reiki al ADN, al nacimiento y más",
+          "Maestría: activación del canal y sintonizaciones",
+          "Limpiezas personales y de espacios",
+        ],
+        cursada: "4 encuentros",
+        requisito: "No necesitás experiencia previa",
+        valor: null,
+        link: "https://ingenieriaholistica.my.canva.site/reiki-kundalini",
+      },
+    ],
   },
 ];
 
@@ -437,7 +632,7 @@ export const whatsappUrl = whatsappLink(whatsapp.mensaje);
 const whatsappMensajesPorSeccion: Record<string, string> = {
   "/sesiones": "Hola Jimena! Me gustaría consultar sobre las sesiones individuales 🌿",
   "/yoga": "Hola Jimena! Me gustaría consultar sobre las clases de yoga 🌿",
-  "/formaciones": "Hola Jimena! Me gustaría consultar sobre las formaciones de Reiki y Registros Akáshicos 🌿",
+  "/formaciones": "Hola Jimena! Me gustaría consultar sobre las formaciones 🌿",
   "/membresias": "Hola Jimena! Me gustaría consultar sobre la membresía Metanoia 🌿",
   "/alquimia": alquimiaPagina.whatsappMensaje,
 };
