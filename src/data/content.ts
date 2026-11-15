@@ -12,7 +12,7 @@ export const secciones = [
     href: "/sesiones",
     eyebrow: "Individuales · Mentoring",
     resumen:
-      "Reiki, Registros Akáshicos, Tarot Evolutivo, Constelaciones y Biodescodificación para integrar lo que no termina de acomodarse.",
+      "Reiki, Registros Akáshicos, Tarot Evolutivo, Constelaciones, Biodescodificación, Limpiezas Energéticas y Coaching Holístico para integrar lo que no termina de acomodarse.",
   },
   {
     label: "Yoga",
@@ -24,14 +24,14 @@ export const secciones = [
   {
     label: "Formaciones",
     href: "/formaciones",
-    eyebrow: "Reiki · Registros",
+    eyebrow: "Reiki · Registros · Tarot Evolutivo",
     resumen:
       "Programas para quienes sienten el llamado a acompañar a otras personas desde estas herramientas.",
   },
   {
-    label: "Membresías",
+    label: "Membresía",
     href: "/membresias",
-    eyebrow: "Semilla · Raíz · Floración",
+    eyebrow: "Metanoia",
     resumen:
       "El espacio para sostener el proceso entre encuentros, con contenido, práctica y comunidad.",
   },
@@ -80,49 +80,55 @@ export const sesionesHeader = {
     "Cada sesión es un espacio para integrar lo que no termina de acomodarse. Trabajamos desde múltiples planos según lo que el proceso pida.",
 };
 
-// precio: "$ —" hasta tener los valores reales
+// duracion: se muestra junto al precio (opcional).
+// precio: null muestra un botón "Consultar valor" que abre WhatsApp.
 export const sesiones = [
   {
     numero: "01",
     nombre: "Reiki Usui",
     desc: "Armonizamos tu cuerpo, liberando bloqueos, restaurando el flujo de la energía y acompañando todo el proceso de integración.",
-    precio: "$ —",
+    precio: "$80.000",
+    duracion: "1 hora",
   },
   {
     numero: "02",
     nombre: "Registros Akáshicos",
     desc: "Accedemos al libro de tu alma para obtener la información correcta y perfecta para tu evolución hoy. Nos conectamos con tu ángel de la guarda y le hacemos todas las preguntas que necesites y sientas.",
-    precio: "$ —",
+    precio: "$80.000",
+    duracion: "1 hora",
   },
   {
     numero: "03",
     nombre: "Tarot Evolutivo",
     desc: "A través de las cartas, usamos el tarot como herramienta para ver con más claridad eso que hoy no estás pudiendo ver, para poder integrar y avanzar.",
-    precio: "$ —",
+    precio: null,
   },
   {
     numero: "04",
     nombre: "Constelaciones Familiares",
     desc: "Con el tema que más energía te consume hoy, buscamos traer a la consciencia eso que nos muestra el campo cuántico disponible para sanar e integrar, practicando el asentimiento y la aceptación.",
-    precio: "$ —",
+    precio: "$80.000",
+    duracion: "1 hora",
   },
   {
     numero: "05",
     nombre: "Biodescodificación",
     desc: "Tratamos el tema, emoción o conflicto que más energía te consuma hoy, yendo desde ese conflicto desencadenante al programante.",
-    precio: "$ —",
+    precio: "$80.000",
+    duracion: "1 hora",
   },
   {
     numero: "06",
     nombre: "Limpiezas Energéticas",
     desc: "Pueden realizarse a personas, vehículos, vínculos, relaciones, negocios, casas, espacios y trámites. Vamos a limpiar lo que hoy esté generando un bloqueo o impedimento para avanzar.",
-    precio: "$ —",
+    precio: null,
   },
   {
     numero: "07",
     nombre: "Coaching Holístico",
     desc: "Integramos cuerpo, mente, alma, lo espiritual, las emociones y la energía para trabajar el tema que hoy más te preocupa, en sesiones individuales que combinan distintas técnicas y herramientas.",
-    precio: "$ —",
+    precio: "$55.000",
+    duracion: "1 hora",
   },
 ];
 
@@ -218,9 +224,9 @@ export const alquimiaPagina = {
   valor: {
     eyebrow: "Valor de la transformación",
     nombre: "Mentoría Alquimia",
-    precio: "$450.000",
-    precioUsd: "450 USD",
-    cuotas: "O en dos pagos de $250.000 / 250 USD",
+    precio: "$550.000",
+    precioUsd: "500 USD",
+    cuotas: "O en dos pagos de 275 USD",
     medios: "Se abona por transferencia bancaria, Mercado Pago, Wise o PayPal.",
     notas: [
       "En caso de abonar en 2 pagos, el primero se abona como seña de la mentoría y el segundo antes de cumplir los 30 días del pago de la seña.",
@@ -253,6 +259,11 @@ export const yoga = {
   horarios: [
     { dia: "Lunes y Miércoles", hora: "18:30 y 20 hs" },
     { dia: "Martes y Jueves", hora: "17 hs" },
+  ],
+  // Valores del pack mensual.
+  packs: [
+    { nombre: "Pack x 4 clases", precio: "$52.000" },
+    { nombre: "Pack x 8 clases", precio: "$62.000" },
   ],
 };
 
@@ -287,43 +298,23 @@ export const membresiaHeader = {
     "La membresía es el espacio para sostener el proceso entre encuentros — con contenido, práctica y comunidad.",
 };
 
-export const membresias = [
-  {
-    tipo: "Plan base",
-    nombre: "Semilla",
-    precio: "Consultá precio",
-    destacada: false,
-    items: [
-      "Clases de yoga grabadas",
-      "Meditaciones guiadas",
-      "Contenido mensual exclusivo",
-    ],
-  },
-  {
-    tipo: "Plan completo · Más elegido",
-    nombre: "Raíz",
-    precio: "Consultá precio",
-    destacada: true,
-    items: [
-      "Todo el plan Semilla",
-      "Clases en vivo semanales",
-      "Una sesión mensual individual",
-      "Comunidad privada",
-    ],
-  },
-  {
-    tipo: "Plan inmersión",
-    nombre: "Floración",
-    precio: "Consultá precio",
-    destacada: false,
-    items: [
-      "Todo el plan Raíz",
-      "Acceso a talleres y retiros",
-      "Acompañamiento prioritario",
-      "Programa Alquimia con descuento",
-    ],
-  },
-];
+// Membresía única: Metanoia, en Klouser.
+export const metanoia = {
+  tipo: "Membresía de evolución personal",
+  nombre: "Metanoia",
+  precio: "$40.000",
+  periodo: "ARS / mes",
+  resumen:
+    "Del griego: un cambio profundo en la forma de pensar, sentir y ver la vida. Un espacio para dejar de vivir en automático y aprender a habitar una nueva versión de vos.",
+  items: [
+    "Cada mes, un portal de evolución con un tema para trabajar",
+    "Meditaciones guiadas, afirmaciones, journaling, respiraciones y movimientos suaves",
+    "Un encuentro mensual en vivo",
+    "Una comunidad que te acompaña y una biblioteca de prácticas recomendadas",
+  ],
+  nota: "Sin permanencia mínima: cancelás cuando quieras.",
+  cta: { label: "Suscribirme", href: "https://klouser.app/group/metanoia-2" },
+};
 
 // ─── TESTIMONIOS ─────────────────────────────────────────────────────────────
 
@@ -402,7 +393,7 @@ export const faqs = [
   {
     pregunta: "¿Qué incluye la membresía exactamente?",
     respuesta:
-      "Cada plan incluye distintos niveles de acceso: desde clases grabadas y contenido exclusivo (Semilla), hasta clases en vivo, sesiones individuales mensuales y comunidad privada (Raíz), o acceso completo con prioridad y descuentos en el Programa Alquimia (Floración).",
+      "Metanoia es una membresía mensual: cada mes abrimos un portal de evolución con meditaciones guiadas, afirmaciones, journaling, respiraciones y movimientos suaves, más un encuentro mensual en vivo, una comunidad que te acompaña y una biblioteca de prácticas. No tiene permanencia mínima y podés cancelarla cuando quieras.",
   },
   {
     pregunta: "¿Hay algún compromiso mínimo de tiempo para las formaciones?",
@@ -447,7 +438,7 @@ const whatsappMensajesPorSeccion: Record<string, string> = {
   "/sesiones": "Hola Jimena! Me gustaría consultar sobre las sesiones individuales 🌿",
   "/yoga": "Hola Jimena! Me gustaría consultar sobre las clases de yoga 🌿",
   "/formaciones": "Hola Jimena! Me gustaría consultar sobre las formaciones de Reiki y Registros Akáshicos 🌿",
-  "/membresias": "Hola Jimena! Me gustaría consultar sobre las membresías 🌿",
+  "/membresias": "Hola Jimena! Me gustaría consultar sobre la membresía Metanoia 🌿",
   "/alquimia": alquimiaPagina.whatsappMensaje,
 };
 

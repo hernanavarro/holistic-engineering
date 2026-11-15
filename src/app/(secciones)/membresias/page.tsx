@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Membresia from "@/src/components/Membresia";
 
 export const metadata: Metadata = {
-  title: "Membresías",
+  title: "Membresía",
   description:
-    "Membresías Semilla, Raíz y Floración para sostener el proceso entre encuentros.",
+    "Metanoia, la membresía de Ingeniería Holística para la evolución personal: un portal nuevo cada mes, encuentro en vivo y comunidad.",
 };
 
 export default function Page() {

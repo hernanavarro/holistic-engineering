@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { sesionesHeader, sesiones, alquimia } from "@/src/data/content";
+import { sesionesHeader, sesiones, alquimia, whatsappLink } from "@/src/data/content";
+
+const whatsappSesion = (nombre: string) =>
+  whatsappLink(`Hola Jimena! Me gustaría consultar el valor de la sesión de ${nombre} 🌿`);
 
 export default function Sesiones() {
   return (
@@ -65,15 +68,34 @@ export default function Sesiones() {
                 {s.desc}
               </p>
               <div className="mt-auto pt-6 border-t border-[rgba(128,104,139,0.12)]">
-                <span
-                  className="text-violeta"
-                  style={{
-                    fontFamily: "var(--font-cormorant), serif",
-                    fontSize: "1.5rem",
-                  }}
-                >
-                  {s.precio}
-                </span>
+                {s.precio ? (
+                  <span
+                    className="text-violeta"
+                    style={{
+                      fontFamily: "var(--font-cormorant), serif",
+                      fontSize: "1.5rem",
+                    }}
+                  >
+                    {s.precio}
+                    {"duracion" in s && s.duracion && (
+                      <span className="font-titulo font-light text-[0.72rem] tracking-[0.12em] uppercase text-gris ml-3 align-middle">
+                        · {s.duracion}
+                      </span>
+                    )}
+                  </span>
+                ) : (
+                  <a
+                    href={whatsappSesion(s.nombre)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-center py-3 px-6 rounded-full font-titulo font-normal
+                               text-[0.78rem] tracking-[0.1em] uppercase no-underline
+                               transition-all duration-300 border
+                               text-violeta border-violeta hover:bg-violeta hover:text-blanco"
+                  >
+                    Consultar valor
+                  </a>
+                )}
               </div>
             </div>
           ))}
