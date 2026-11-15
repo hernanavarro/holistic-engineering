@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   formacionesHeader,
   formaciones,
@@ -241,11 +242,9 @@ function Nivel({
             </span>
           )}
           <div className="flex items-center gap-5 flex-wrap">
-            {n.link && (
-              <a
-                href={n.link}
-                target="_blank"
-                rel="noopener noreferrer"
+            {n.slug && (
+              <Link
+                href={`/formaciones/${n.slug}`}
                 className="font-titulo font-normal text-[0.72rem] tracking-[0.12em] uppercase text-violeta no-underline
                            inline-flex items-center gap-1.5 group"
               >
@@ -253,7 +252,7 @@ function Nivel({
                 <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
                   →
                 </span>
-              </a>
+              </Link>
             )}
             <a
               href={whatsappNivel(formacion, n.titulo)}
