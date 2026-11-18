@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format: version + date,
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-18
+
+### Added
+- Vercel Web Analytics: added the `@vercel/analytics` package and the `<Analytics />` component in the root layout (`src/app/layout.tsx`), so visits, top pages, referrers, countries and devices show up in the project's Analytics tab on Vercel. Web Analytics must also be enabled for the project in the Vercel dashboard.
+
 ## [1.0.0] - 2026-11-15
 
 ### Added
