@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Format: version + date,
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-11-27
+
+### Security
+- Next.js updated from 15.5.22 to 15.5.29, fixing several advisories: remote code execution in the Image Optimization API (SVG/AVIF), cache poisoning in SSG/ISR, denial of service with Server Actions, HttpOnly cookie exposure on Edge routes and the SVG rejection bypass in image optimization. `eslint-config-next` follows to 15.5.29.
+- `sharp` override raised from `^0.35.3` to `^0.35.5` (fixes the libheif and librsvg vulnerabilities).
+- New `postcss` override (`"$postcss"`) so the copy bundled inside Next.js also uses the patched postcss 8.5.34 (fixes XSS in stringify output and arbitrary `.map` file reads via `sourceMappingURL`) without moving to Next 16.
+- Patched transitive build/dev dependencies via `npm audit fix`: brace-expansion, browserslist, js-yaml, minimatch, nanoid, source-map-js, postcss-selector-parser, baseline-browser-mapping and `@typescript-eslint/*`. `npm audit` now reports 0 vulnerabilities.
+
+### Changed
+- Dependencies updated within their current ranges: react and react-dom 19.3.1, postcss 8.5.34, autoprefixer 10.7.0, eslint 9.39.5, `@types/react` 19.3.3, `@types/react-dom` 19.3.0, `@types/node` 20.19.43.
+
 ## [1.0.1] - 2026-11-18
 
 ### Added
